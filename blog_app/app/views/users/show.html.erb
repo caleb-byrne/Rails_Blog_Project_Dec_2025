@@ -11,8 +11,8 @@
   </div>
 
   <div class="mt-3">
-    <%= link_to "Edit", edit_user_path(@user), class: "btn btn-warning" %>
-    <%= link_to "Delete", user_path(@user), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
-    <%= link_to "Back to Users", users_path, class: "btn btn-secondary" %>
+    <%= button_to "Edit", edit_user_path(@user), method: :get, class: "btn btn-warning", data: { testid: "edit-user-btn" }, form_class: "inline" %>
+    <%= button_to "Delete", user_path(@user), method: :delete, data: { turbo_confirm: "Are you sure?", testid: "delete-user-btn" }, class: "btn btn-danger", form_class: "inline" %>
+    <%= button_to "Back to Users", users_path, method: :get, class: "btn btn-secondary", data: { testid: "back-to-users-btn" }, form_class: "inline" %>
   </div>
 </div>

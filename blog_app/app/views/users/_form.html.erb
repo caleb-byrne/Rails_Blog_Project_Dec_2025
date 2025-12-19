@@ -1,10 +1,10 @@
 <%= form_with(model: user, local: true) do |form| %>
   <% if user.errors.any? %>
-    <div id="error_explanation" class="alert alert-danger">
-      <h4><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h4>
+    <div id="error_explanation" class="alert alert-danger" data-testid="form-errors">
+      <h4 data-testid="error-count"><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h4>
       <ul>
         <% user.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
+          <li data-testid="error-message"><%= message %></li>
         <% end %>
       </ul>
     </div>
@@ -12,30 +12,30 @@
 
   <div class="form-group">
     <%= form.label :name %>
-    <%= form.text_field :name, class: "form-control" %>
+    <%= form.text_field :name, class: "form-control", data: { testid: "user-name-input" } %>
   </div>
 
   <div class="form-group">
     <%= form.label :email %>
-    <%= form.email_field :email, class: "form-control" %>
+    <%= form.email_field :email, class: "form-control", data: { testid: "user-email-input" } %>
   </div>
 
   <div class="form-group">
     <%= form.label :password %>
-    <%= form.password_field :password, class: "form-control" %>
+    <%= form.password_field :password, class: "form-control", data: { testid: "user-password-input" } %>
   </div>
 
   <div class="form-group">
     <%= form.label :password_confirmation %>
-    <%= form.password_field :password_confirmation, class: "form-control" %>
+    <%= form.password_field :password_confirmation, class: "form-control", data: { testid: "user-password-confirmation-input" } %>
   </div>
 
   <div class="form-group">
     <%= form.label :bio %>
-    <%= form.text_area :bio, rows: 5, class: "form-control" %>
+    <%= form.text_area :bio, rows: 5, class: "form-control", data: { testid: "user-bio-input" } %>
   </div>
 
   <div class="form-group">
-    <%= form.submit class: "btn btn-primary" %>
+    <%= form.submit class: "btn btn-primary", data: { testid: "user-submit-btn" } %>
   </div>
 <% end %>

@@ -1,0 +1,170 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <%= link_to "Blog App", root_path, class: "nav-logo" %>
+    </div>
+
+    <div class="nav-menu">
+      <% if logged_in? %>
+        <span class="nav-user">Welcome, <%= current_user.name %>!</span>
+        <%= button_to "Users", users_path, method: :get, class: "nav-link", data: { testid: "nav-users-btn" }, form_class: "nav-form" %>
+        <%= button_to "Profile", user_path(current_user), method: :get, class: "nav-link", data: { testid: "nav-profile-btn" }, form_class: "nav-form" %>
+        <%= button_to "Logout", logout_path, method: :delete, data: { turbo_confirm: "Are you sure?", testid: "nav-logout-btn" }, class: "nav-link btn-logout", form_class: "nav-form" %>
+      <% else %>
+        <%= link_to "Login", login_path, class: "nav-link btn-login", data: { testid: "nav-login-link" } %>
+        <%= link_to "Sign Up", new_user_path, class: "nav-link btn-signup", data: { testid: "nav-signup-link" } %>
+      <% end %>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    background-color: #333;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+  }
+
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-brand,
+  .nav-logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .nav-logo:hover {
+    color: #007bff;
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    background-color: #007bff;
+  }
+
+  .nav-link:hover {
+    background-color: #0056b3;
+  }
+
+  .btn-login,
+  .btn-signup {
+    background-color: #007bff;
+    color: white !important;
+  }
+
+  .btn-login:hover,
+  .btn-signup:hover {
+    background-color: #0056b3;
+  }
+
+  .btn-logout {
+    background-color: #dc3545;
+  }
+
+  .btn-logout:hover {
+    background-color: #c82333;
+  }
+
+  .nav-user {
+    color: #ddd;
+    font-size: 0.9rem;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+  }
+
+  .alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  .alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+
+  .auth-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+  }
+
+  .auth-container h1 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3;
+  }
+</style>
